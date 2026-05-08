@@ -108,6 +108,9 @@ type Config struct {
 	LaunchMode         string            `mapstructure:"image_launch_mode"`
 	NicAttachmentType  string            `mapstructure:"nic_attachment_type"`
 
+	// Boot volume encryption
+	KmsKeyID string `mapstructure:"kms_key_id" required:"false"`
+
 	// Instance
 	InstanceName *string           `mapstructure:"instance_name"`
 	InstanceTags map[string]string `mapstructure:"instance_tags"`

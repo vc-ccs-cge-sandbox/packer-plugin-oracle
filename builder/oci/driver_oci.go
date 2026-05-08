@@ -161,6 +161,10 @@ func (d *driverOCI) CreateInstance(ctx context.Context, publicKey string) (strin
 		InstanceSourceDetails.BootVolumeSizeInGBs = &d.cfg.BootVolumeSizeInGBs
 	}
 
+	if d.cfg.KmsKeyID != "" {
+		InstanceSourceDetails.KmsKeyId = &d.cfg.KmsKeyID
+	}
+
 	// Build instance options
 	instanceOptions := core.InstanceOptions{}
 	if d.cfg.InstanceOptionsAreLegacyImdsEndpointsDisabled != nil {
